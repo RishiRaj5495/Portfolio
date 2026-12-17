@@ -196,39 +196,40 @@ a:focus-visible{outline:3px solid #7fb0e3;outline-offset:3px}
 <h3>StayFinder</h3>
 <p class="meta">Airbnb-inspired rental platform</p>
 <ul class="pts">
-<li>Listings with role-based access control, server-side validation, dynamic pricing and ratings.</li>
-<li>REST APIs in an MVC structure, with layered rate limiting to block abuse.</li>
-<li>Mapbox for geospatial property search and interactive maps.</li>
+<li>Server-side pagination using skip(), limit() and countDocuments(), with newest listings first.</li>
+<li>Rate limiting: 300 general requests and 10 logins per 15 minutes, 5 signups per hour.</li>
+<li>Passport.js sessions stored in MongoDB, with owner-only access to listing changes.</li>
 </ul>
 <details class="more">
 <summary>Full technical details</summary>
 <ul>
-<li>Built a rental listing platform with role-based access control, server-side validation and authorization middleware.</li>
-<li>Designed listing creation, dynamic pricing and a ratings system with normalized MongoDB schemas.</li>
-<li>Designed RESTful APIs following the MVC architecture, with clean route separation and reusable middleware.</li>
-<li>Implemented layered API rate limiting with express-rate-limit to protect the APIs against excessive requests and automated abuse.</li>
-<li>Integrated Mapbox for geospatial property search and interactive maps.</li>
+<li>REST APIs in an MVC structure with reusable middleware.</li>
+<li>Joi validation for listings and reviews.</li>
+<li>Reviews and ratings linked to users and listings.</li>
+<li>Image uploads with Multer and Cloudinary.</li>
+<li>Mapbox geocoding with GeoJSON and interactive maps.</li>
+<li>Benchmarked Mongoose .lean() on 1,000, 5,000 and 10,000+ listings using warm-up runs and median query times.</li>
 </ul>
 </details>
 <details class="more">
 <summary>Architecture overview</summary>
 <div class="dgwrap">
-<svg class="dg" viewBox="0 0 640 230" role="img" aria-label="StayFinder architecture: the browser sends requests through middleware for rate limiting, validation and authorization to an Express MVC application, which reads and writes MongoDB and uses Mapbox for maps and geospatial search.">
+<svg class="dg" viewBox="0 0 640 230" role="img" aria-label="StayFinder architecture: the browser sends requests through middleware for rate limiting, Joi validation, Passport.js authentication and owner-based authorization to an Express MVC application, which stores Passport.js sessions and listings in MongoDB, handles image uploads with Multer and Cloudinary, and uses Mapbox for geocoding, GeoJSON and interactive maps.">
 <defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
 <line x1="110" y1="123" x2="150" y2="123" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
 <line x1="290" y1="123" x2="325" y2="123" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
 <line x1="465" y1="113" x2="505" y2="60" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
 <line x1="465" y1="133" x2="505" y2="186" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
 <rect x="10" y="95" width="100" height="56" rx="8"/><text x="60" y="120">Browser</text><text class="s" x="60" y="138">Bootstrap UI</text>
-<rect x="150" y="85" width="140" height="76" rx="8"/><text x="220" y="110">Middleware</text><text class="s" x="220" y="129">Rate limiting</text><text class="s" x="220" y="145">Validation + roles</text>
-<rect class="hub" x="325" y="85" width="140" height="76" rx="8"/><text class="hub-t" x="395" y="119">Express + MVC</text><text class="s hub-t" x="395" y="138">REST routes</text>
-<rect x="505" y="30" width="125" height="50" rx="8"/><text x="567" y="51">MongoDB</text><text class="s" x="567" y="68">listings &middot; ratings</text>
-<rect x="505" y="166" width="125" height="50" rx="8"/><text x="567" y="187">Mapbox</text><text class="s" x="567" y="204">maps + geo search</text>
+<rect x="150" y="85" width="140" height="76" rx="8"/><text x="220" y="110">Middleware</text><text class="s" x="220" y="129">Rate limiting</text><text class="s" x="220" y="145">Validation + auth</text>
+<rect class="hub" x="325" y="85" width="140" height="76" rx="8"/><text class="hub-t" x="395" y="119">Express + MVC</text><text class="s hub-t" x="395" y="138">REST · Passport.js</text><text class="s hub-t" x="395" y="151">Joi · Cloudinary</text>
+<rect x="505" y="30" width="125" height="50" rx="8"/><text x="567" y="51">MongoDB</text><text class="s" x="567" y="68">sessions &middot; listings</text>
+<rect x="505" y="166" width="125" height="50" rx="8"/><text x="567" y="187">Mapbox</text><text class="s" x="567" y="204">GeoJSON + maps</text>
 </svg>
 </div>
 <p class="meta" style="margin-top:.6rem">Simplified overview of the main components, based on the project description.</p>
 </details>
-<ul class="stack" aria-label="Tech stack"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Mapbox</li><li>Bootstrap</li></ul>
+<ul class="stack" aria-label="Tech stack"><li>Node.js</li><li>Express</li><li>Passport.js</li><li>MongoDB</li><li>Joi</li><li>Cloudinary</li><li>Mapbox</li><li>Bootstrap</li></ul>
 <div class="btns">
 <a class="btn primary" href="https://majorproject9307.onrender.com">Live demo</a>
 <a class="btn" href="https://github.com/RishiRaj5495/MajorProject9307">Source</a>
